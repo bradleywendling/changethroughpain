@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>6-Facet Life Compass | Change Through Pain Companion App</title>
+  <meta name="description" content="Private, offline-first 6-Facet Life Compass companion app from Bradley Wendling's Change Through Pain. Audit Mental, Emotional, Physical, Spiritual, Social, and Financial life and track weekly commitments.">
+  <meta name="theme-color" content="#1c2e1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Life Compass">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#app-main">Skip to workspace</a>
+
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="app-header__left">
+        <a class="brand" href="/" aria-label="Back to Change Through Pain Coaching">
+          <img class="brand__mark" src="/icon-192.png" width="30" height="30" alt="">
+          <span class="brand__text">Change <em>Through</em> Pain</span>
+        </a>
+        <span class="app-badge">Life Compass</span>
+      </div>
+
+      <nav class="app-tabs-desktop" role="tablist" aria-label="Compass sections">
+        <button class="app-tab-btn" type="button" role="tab" data-tab="compass" aria-selected="true" aria-controls="panel-compass" id="tab-desktop-compass">6-Facet Audit</button>
+        <button class="app-tab-btn" type="button" role="tab" data-tab="goals" aria-selected="false" aria-controls="panel-goals" id="tab-desktop-goals">Weekly Goals</button>
+        <button class="app-tab-btn" type="button" role="tab" data-tab="history" aria-selected="false" aria-controls="panel-history" id="tab-desktop-history">History</button>
+        <button class="app-tab-btn" type="button" role="tab" data-tab="data" aria-selected="false" aria-controls="panel-data" id="tab-desktop-data">Prep &amp; Backup</button>
+      </nav>
+
+      <div class="app-header__right">
+        <span class="offline-pill" id="offline-indicator" role="status">Offline Ready</span>
+        <a class="btn btn--outline-light btn--sm" href="/#apply">1-on-1 Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <div class="container">
+      <!-- PANEL 1: 6-FACET COMPASS SELF-AUDIT -->
+      <section class="app-panel is-active" id="panel-compass" role="tabpanel" aria-labelledby="tab-desktop-compass">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Step 1 &middot; Honest Baseline</p>
+            <h1>Your 6-Facet Life Compass</h1>
+            <p>Score each facet from 1 to 10 based on how this week actually feels — not how you wish it looked. Everything stays private on your device.</p>
+          </div>
+          <span class="metric-tile__sub" id="current-week-label"></span>
+        </div>
+
+        <div class="metrics-strip" id="compass-metrics">
+          <div class="metric-tile">
+            <span class="metric-tile__label">Overall Baseline</span>
+            <span class="metric-tile__val" id="metric-avg">6.0 / 10</span>
+            <span class="metric-tile__sub" id="metric-avg-delta">Adjust sliders to reflect today</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile__label">Priority Focus</span>
+            <span class="metric-tile__val" id="metric-lowest">Emotional</span>
+            <span class="metric-tile__sub" id="metric-lowest-sub">Lowest facet right now</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile__label">Strongest Anchor</span>
+            <span class="metric-tile__val" id="metric-highest">Physical</span>
+            <span class="metric-tile__sub" id="metric-highest-sub">Build from this strength</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile__label">Weekly Audits</span>
+            <span class="metric-tile__val" id="metric-count">0</span>
+            <span class="metric-tile__sub" id="metric-count-sub">Saved on this device</span>
+          </div>
+        </div>
+
+        <div class="compass-layout">
+          <aside class="compass-sticky">
+            <div class="compass-card__head">
+              <h2 class="compass-card__title">Compass Snapshot</h2>
+              <label class="compare-toggle" id="compare-toggle-wrap" hidden>
+                <input type="checkbox" id="compare-prev-checkbox" checked>
+                <span>Compare previous</span>
+              </label>
+            </div>
+
+            <div class="compass-chart-box" id="app-compass-svg"></div>
+
+            <div class="compass-legend">
+              <span class="legend-swatch">Current</span>
+              <span class="legend-swatch legend-swatch--prev" id="legend-prev" hidden>Previous audit</span>
+            </div>
+
+            <div class="compass-save-area">
+              <button class="btn btn--forest btn--block" type="button" id="save-audit-btn">Save This Week's Audit</button>
+              <button class="btn btn--outline-dark btn--block" type="button" id="go-to-goals-btn">Set Weekly Goals for Lowest Facet</button>
+              <p class="compass-save-note" id="last-saved-label">Not saved yet — log your first baseline today.</p>
+            </div>
+          </aside>
+
+          <div class="facet-audit-list" id="facet-audit-list"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: WEEKLY GOALS -->
+      <section class="app-panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-desktop-goals">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Step 2 &middot; Turn Intention Into Action</p>
+            <h2>Weekly Commitments</h2>
+            <p>Pick 1 to 3 concrete commitments tied to the facets that need you most. Mark each day you follow through.</p>
+          </div>
+          <button class="btn btn--outline-dark btn--sm" type="button" id="reset-week-checks-btn">Start Fresh Week</button>
+        </div>
+
+        <div class="goals-layout">
+          <div class="card-box">
+            <div class="compass-card__head">
+              <h3 class="card-box__title" id="goals-week-heading">This Week's Practice</h3>
+              <span class="goal-item__meta" id="goals-progress-label">0 / 0 days hit</span>
+            </div>
+            <div class="week-progress-bar" aria-hidden="true">
+              <div class="week-progress-bar__fill" id="goals-progress-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="focus-nudge" id="goals-focus-nudge" hidden>
+              <strong>Coaching note:</strong> You have more than 3 active commitments. Real discipline comes from keeping a few promises consistently rather than abandoning ten.
+            </div>
+
+            <div class="goal-list" id="active-goals-list"></div>
+          </div>
+
+          <div>
+            <div class="card-box">
+              <h3 class="card-box__title">Add a Weekly Goal</h3>
+              <p class="card-box__sub">Keep it specific enough that you know by 9 PM whether you did it.</p>
+
+              <form class="app-form" id="add-goal-form">
+                <div class="app-field">
+                  <label for="goal-title-input">Commitment</label>
+                  <input id="goal-title-input" type="text" required maxlength="120" placeholder="e.g., 20-min morning walk before checking phone">
+                </div>
+
+                <div class="app-form-row">
+                  <div class="app-field">
+                    <label for="goal-facet-select">Life Facet</label>
+                    <select id="goal-facet-select"></select>
+                  </div>
+
+                  <div class="app-field">
+                    <label for="goal-mode-select">Change Move</label>
+                    <select id="goal-mode-select">
+                      <option value="rebuild">Rebuild (foundation)</option>
+                      <option value="release">Release (drop drain)</option>
+                      <option value="replace">Replace (swap habit)</option>
+                      <option value="renew">Renew (deepen strength)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="app-field">
+                  <label for="goal-target-select">Target Days This Week</label>
+                  <select id="goal-target-select">
+                    <option value="1">1 day / week</option>
+                    <option value="2">2 days / week</option>
+                    <option value="3">3 days / week</option>
+                    <option value="4">4 days / week</option>
+                    <option value="5" selected>5 days / week</option>
+                    <option value="6">6 days / week</option>
+                    <option value="7">Every day (7 days)</option>
+                  </select>
+                </div>
+
+                <button class="btn btn--forest btn--block" type="submit" id="add-goal-submit">Add Weekly Commitment</button>
+              </form>
+            </div>
+
+            <div class="card-box">
+              <h3 class="card-box__title">Quick-Start Practices</h3>
+              <p class="card-box__sub">One-tap ideas matched to the selected facet above.</p>
+              <div class="template-list" id="goal-template-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: WEEKLY REVIEW & HISTORY -->
+      <section class="app-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-desktop-history">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Step 3 &middot; Honest Debrief</p>
+            <h2>Weekly Review &amp; History</h2>
+            <p>Look at your patterns without judgment. What held, where you slipped, and the one move that shifts next week.</p>
+          </div>
+        </div>
+
+        <div class="history-layout">
+          <div class="card-box">
+            <h3 class="card-box__title">This Week's 3-Question Debrief</h3>
+            <p class="card-box__sub">Saved locally alongside your current week's audit.</p>
+
+            <form class="app-form" id="debrief-form">
+              <div class="app-field">
+                <label for="debrief-held">1. What held steady this week?</label>
+                <textarea id="debrief-held" rows="3" placeholder="Wins, kept promises, moments you stayed grounded..."></textarea>
+              </div>
+              <div class="app-field">
+                <label for="debrief-slip">2. Where did I slip, numb, or settle?</label>
+                <textarea id="debrief-slip" rows="3" placeholder="Be honest — no shame, just clear eyes..."></textarea>
+              </div>
+              <div class="app-field">
+                <label for="debrief-next">3. One concrete adjustment for next week:</label>
+                <textarea id="debrief-next" rows="3" placeholder="One shift that makes next week stronger..."></textarea>
+              </div>
+              <button class="btn btn--forest btn--block" type="submit" id="save-debrief-btn">Save Weekly Debrief</button>
+            </form>
+          </div>
+
+          <div class="card-box">
+            <h3 class="card-box__title">6-Facet Trends &amp; Audit Log</h3>
+            <p class="card-box__sub">Every audit you save builds an honest track record over time.</p>
+
+            <div class="trend-grid" id="facet-trends-grid"></div>
+            <div class="audit-log" id="audit-history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: 1-ON-1 PREP & BACKUP -->
+      <section class="app-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-desktop-data">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Private &amp; Local-First</p>
+            <h2>1-on-1 Coaching Prep &amp; Backup</h2>
+            <p>Your Life Compass data never leaves this device unless you choose to export a backup or bring a summary into a coaching call with Bradley.</p>
+          </div>
+        </div>
+
+        <div class="data-layout">
+          <div class="card-box">
+            <h3 class="card-box__title">1-on-1 Coaching Session Brief</h3>
+            <p class="card-box__sub">Use this plain-text snapshot for your own journal or attach it directly to a free 30-minute discovery call with Bradley.</p>
+
+            <label class="sr-only" for="coaching-brief-output">Generated 6-Facet Coaching Brief</label>
+            <textarea class="brief-preview" id="coaching-brief-output" readonly></textarea>
+
+            <div class="action-row">
+              <button class="btn btn--forest" type="button" id="copy-brief-btn">Copy Brief</button>
+              <button class="btn btn--gold" type="button" id="send-brief-to-coaching-btn">Bring to Free 1-on-1 Call</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-box">
+              <h3 class="card-box__title">Install on Your Phone or Computer</h3>
+              <p class="card-box__sub" id="app-install-status-text">Install Life Compass to your home screen for one-tap offline access — no app store required.</p>
+              <button class="btn btn--forest" type="button" id="app-install-btn">Install App on This Device</button>
+            </div>
+
+            <div class="card-box">
+              <h3 class="card-box__title">JSON Backup &amp; Restore</h3>
+              <p class="card-box__sub">Because there is no account or cloud server, export a JSON backup before switching phones or clearing browser storage.</p>
+
+              <div class="action-row">
+                <button class="btn btn--outline-dark" type="button" id="export-json-btn">Download JSON Backup</button>
+                <label class="btn btn--outline-dark file-import-label" for="import-json-input">Restore JSON Backup</label>
+                <input id="import-json-input" type="file" accept="application/json,.json" hidden>
+              </div>
+
+              <div class="danger-zone">
+                <span class="metric-tile__sub">Need a completely clean slate on this device?</span>
+                <button class="btn btn--danger-outline btn--sm" type="button" id="reset-all-data-btn">Erase Local Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="app-bottom-nav" role="tablist" aria-label="Mobile app navigation">
+    <div class="app-bottom-nav__grid">
+      <button class="bottom-nav-btn" type="button" role="tab" data-tab="compass" aria-selected="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16 8 14 14 8 16 10 10 16 8"></polygon>
+        </svg>
+        <span>Compass</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" role="tab" data-tab="goals" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polyline points="9 11 12 14 22 4"></polyline>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Goals</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" role="tab" data-tab="history" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>History</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" role="tab" data-tab="data" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Backup</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/facets-data.js"></script>
+  <script src="/js/pwa.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

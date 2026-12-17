@@ -1,0 +1,100 @@
+{
+  "name": "Change Through Pain — 6-Facet Life Compass",
+  "short_name": "Life Compass",
+  "description": "Audit your life across Mental, Emotional, Physical, Spiritual, Social, and Financial facets and build weekly discipline. Private, offline-first companion app from Bradley Wendling's Change Through Pain.",
+  "id": "/app",
+  "start_url": "/app?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "orientation": "portrait-primary",
+  "theme_color": "#1c2e1e",
+  "background_color": "#18291a",
+  "categories": [
+    "lifestyle",
+    "health",
+    "productivity"
+  ],
+  "lang": "en-US",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "6-Facet Self-Audit",
+      "short_name": "Compass",
+      "description": "Score your six facets and save this week's baseline",
+      "url": "/app?src=pwa_shortcut#compass",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Weekly Goals",
+      "short_name": "Goals",
+      "description": "Track your weekly commitments across all six facets",
+      "url": "/app?src=pwa_shortcut#goals",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "History & Trends",
+      "short_name": "History",
+      "description": "Review past weekly audits and spot patterns",
+      "url": "/app?src=pwa_shortcut#history",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "1-on-1 Prep & Backup",
+      "short_name": "Backup",
+      "description": "Export your coaching brief or local JSON backup",
+      "url": "/app?src=pwa_shortcut#data",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
