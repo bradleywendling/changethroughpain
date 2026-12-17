@@ -3,7 +3,7 @@
    Caches shell, styles, scripts, icons, and assets for offline PWA use
    ========================================================================== */
 
-const CACHE_NAME = "ctp-compass-v1";
+const CACHE_NAME = "ctp-compass-v2";
 const PRECACHE_URLS = [
   "/",
   "/index.html",

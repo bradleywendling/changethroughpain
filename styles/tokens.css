@@ -1,40 +1,40 @@
 /* ==========================================================================
    Change Through Pain — Core Design Tokens & Primitives
-   Palette rooted in Deep Forest, Warm Gold, and Tactile Parchment
+   Masculine palette: Midnight Navy, Steel Slate, Burnished Copper & Cool Stone
    ========================================================================== */
 
 :root {
   /* Color Palette */
-  --deep: #152417;
-  --deep-2: #1c2e1e;
-  --forest: #264029;
-  --forest-soft: #325236;
-  --gold: #c8a44b;
-  --gold-bright: #d9b864;
-  --gold-dim: #98782d;
-  --gold-wash: rgba(200, 164, 75, 0.14);
+  --deep: #0c1623;
+  --deep-2: #111d2d;
+  --forest: #1b2f49;
+  --forest-soft: #274060;
+  --gold: #cf7d3a;
+  --gold-bright: #e0914e;
+  --gold-dim: #9c5620;
+  --gold-wash: rgba(207, 125, 58, 0.14);
 
-  --cream: #f5f0e6;
-  --cream-2: #eae2d2;
-  --paper: #fdfbf6;
-  --paper-soft: #f9f6ee;
+  --cream: #f1f4f8;
+  --cream-2: #e2e8f0;
+  --paper: #fbfcfd;
+  --paper-soft: #f5f7fa;
 
-  --sage: #5c7359;
-  --sage-soft: rgba(92, 115, 89, 0.14);
+  --sage: #4c627d;
+  --sage-soft: rgba(76, 98, 125, 0.14);
 
-  --ink: #151f16;
-  --ink-2: #2c382d;
-  --muted: #566356;
-  --muted-on-dark: rgba(245, 240, 230, 0.76);
-  --rule: #ddd5c5;
-  --rule-dark: rgba(245, 240, 230, 0.14);
+  --ink: #0f1722;
+  --ink-2: #263344;
+  --muted: #526275;
+  --muted-on-dark: rgba(235, 240, 246, 0.78);
+  --rule: #d5dde7;
+  --rule-dark: rgba(235, 240, 246, 0.14);
 
-  --ok: #2e6b40;
-  --ok-bg: rgba(46, 107, 64, 0.11);
-  --warn: #9f6a1f;
-  --warn-bg: rgba(159, 106, 31, 0.12);
-  --danger: #9c3d32;
-  --danger-bg: rgba(156, 61, 50, 0.11);
+  --ok: #1f6b47;
+  --ok-bg: rgba(31, 107, 71, 0.11);
+  --warn: #9e5c1b;
+  --warn-bg: rgba(158, 92, 27, 0.12);
+  --danger: #a83832;
+  --danger-bg: rgba(168, 56, 50, 0.11);
 
   /* Typography */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -59,9 +59,9 @@
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(21, 31, 22, 0.05), 0 4px 12px rgba(21, 31, 22, 0.04);
-  --shadow-md: 0 4px 16px rgba(21, 31, 22, 0.08), 0 16px 36px rgba(21, 31, 22, 0.07);
-  --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.34);
+  --shadow-sm: 0 1px 2px rgba(12, 22, 35, 0.06), 0 4px 12px rgba(12, 22, 35, 0.05);
+  --shadow-md: 0 4px 16px rgba(12, 22, 35, 0.09), 0 16px 36px rgba(12, 22, 35, 0.08);
+  --shadow-dark: 0 14px 38px rgba(5, 10, 18, 0.42);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -208,7 +208,7 @@ h4 {
 .btn--gold {
   background: var(--gold);
   color: var(--deep);
-  box-shadow: 0 2px 10px rgba(200, 164, 75, 0.24);
+  box-shadow: 0 2px 10px rgba(207, 125, 58, 0.28);
 }
 
 .btn--gold:hover {
@@ -229,22 +229,22 @@ h4 {
 .btn--outline-light {
   background: transparent;
   color: var(--cream);
-  border-color: rgba(245, 240, 230, 0.36);
+  border-color: rgba(235, 240, 246, 0.36);
 }
 
 .btn--outline-light:hover {
-  background: rgba(245, 240, 230, 0.09);
-  border-color: rgba(245, 240, 230, 0.65);
+  background: rgba(235, 240, 246, 0.09);
+  border-color: rgba(235, 240, 246, 0.65);
 }
 
 .btn--outline-dark {
   background: transparent;
   color: var(--forest);
-  border-color: rgba(38, 64, 41, 0.32);
+  border-color: rgba(27, 47, 73, 0.34);
 }
 
 .btn--outline-dark:hover {
-  background: rgba(38, 64, 41, 0.06);
+  background: rgba(27, 47, 73, 0.07);
   border-color: var(--forest);
 }
 
@@ -255,7 +255,7 @@ h4 {
 }
 
 .btn--ghost-dark:hover {
-  background: rgba(21, 31, 22, 0.06);
+  background: rgba(15, 23, 34, 0.06);
   color: var(--ink);
 }
 

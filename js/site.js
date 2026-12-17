@@ -129,7 +129,7 @@
             "<strong>On iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of Safari, scroll down, and tap <strong>Add to Home Screen</strong>. Then open <strong>Life Compass</strong> directly from your home screen.";
         } else {
           installGuideText.innerHTML =
-            "<strong>Install directly in your browser:</strong> Open <a href='/app' style='color:#d9b864;text-decoration:underline;'>Life Compass</a>, then tap your browser's <strong>Install</strong> icon in the address bar (Chrome/Edge) or choose <strong>Add to Home Screen</strong> from the browser menu (Android/iOS Safari).";
+            "<strong>Install directly in your browser:</strong> Open <a href='/app' style='color:#e0914e;text-decoration:underline;'>Life Compass</a>, then tap your browser's <strong>Install</strong> icon in the address bar (Chrome/Edge) or choose <strong>Add to Home Screen</strong> from the browser menu (Android/iOS Safari).";
         }
       }
     });

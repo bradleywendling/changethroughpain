@@ -17,7 +17,7 @@ body.app-body {
   z-index: 80;
   background: var(--deep);
   color: var(--cream);
-  border-bottom: 1px solid rgba(200, 164, 75, 0.18);
+  border-bottom: 1px solid rgba(207, 125, 58, 0.18);
 }
 
 .app-header__inner {
@@ -39,7 +39,7 @@ body.app-body {
   align-items: center;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(200, 164, 75, 0.34);
+  border: 1px solid rgba(207, 125, 58, 0.34);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -63,7 +63,7 @@ body.app-body {
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: rgba(245, 240, 230, 0.8);
+  color: rgba(235, 240, 246, 0.8);
   font-size: 0.85rem;
   font-weight: 500;
   white-space: nowrap;
@@ -73,12 +73,12 @@ body.app-body {
 
 .app-tab-btn:hover {
   color: var(--cream);
-  background: rgba(245, 240, 230, 0.07);
+  background: rgba(235, 240, 246, 0.07);
 }
 
 .app-tab-btn[aria-selected="true"] {
-  background: rgba(200, 164, 75, 0.18);
-  border-color: rgba(200, 164, 75, 0.42);
+  background: rgba(207, 125, 58, 0.18);
+  border-color: rgba(207, 125, 58, 0.42);
   color: var(--gold-bright);
   font-weight: 600;
 }
@@ -94,7 +94,7 @@ body.app-body {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: rgba(159, 106, 31, 0.25);
-  color: #f3d285;
+  color: #f0b47c;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -383,7 +383,7 @@ body.app-body {
 .facet-note-input:focus {
   outline: none;
   border-color: var(--forest);
-  box-shadow: 0 0 0 3px rgba(38, 64, 41, 0.12);
+  box-shadow: 0 0 0 3px rgba(27, 47, 73, 0.12);
 }
 
 .facet-card__foot {
@@ -489,8 +489,8 @@ body.app-body {
 }
 
 .goal-item.is-hit {
-  background: rgba(46, 107, 64, 0.07);
-  border-color: rgba(46, 107, 64, 0.34);
+  background: rgba(31, 107, 71, 0.07);
+  border-color: rgba(31, 107, 71, 0.34);
 }
 
 .goal-item__top {
@@ -642,7 +642,7 @@ body.app-body {
 .app-field textarea:focus {
   outline: none;
   border-color: var(--forest);
-  box-shadow: 0 0 0 3px rgba(38, 64, 41, 0.12);
+  box-shadow: 0 0 0 3px rgba(27, 47, 73, 0.12);
 }
 
 .template-list {
@@ -732,7 +732,7 @@ body.app-body {
   min-width: 8px;
   max-width: 24px;
   border-radius: 3px 3px 0 0;
-  background: rgba(38, 64, 41, 0.28);
+  background: rgba(27, 47, 73, 0.28);
 }
 
 .trend-bar:last-child {
@@ -846,7 +846,7 @@ body.app-body {
 .btn--danger-outline {
   background: transparent;
   color: var(--danger);
-  border-color: rgba(156, 61, 50, 0.4);
+  border-color: rgba(168, 56, 50, 0.4);
 }
 
 .btn--danger-outline:hover {
@@ -862,7 +862,7 @@ body.app-body {
   bottom: 0;
   z-index: 90;
   background: var(--deep);
-  border-top: 1px solid rgba(200, 164, 75, 0.2);
+  border-top: 1px solid rgba(207, 125, 58, 0.2);
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
 }
 
@@ -882,7 +882,7 @@ body.app-body {
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: rgba(245, 240, 230, 0.68);
+  color: rgba(235, 240, 246, 0.68);
   font-size: 0.72rem;
   font-weight: 500;
   cursor: pointer;
@@ -890,7 +890,7 @@ body.app-body {
 
 .bottom-nav-btn[aria-selected="true"] {
   color: var(--gold-bright);
-  background: rgba(200, 164, 75, 0.14);
+  background: rgba(207, 125, 58, 0.14);
   font-weight: 600;
 }
 
@@ -905,7 +905,7 @@ body.app-body {
   border-radius: var(--radius-pill);
   background: var(--deep);
   color: var(--cream);
-  border: 1px solid rgba(200, 164, 75, 0.4);
+  border: 1px solid rgba(207, 125, 58, 0.4);
   box-shadow: var(--shadow-dark);
   font-size: 0.875rem;
   font-weight: 500;

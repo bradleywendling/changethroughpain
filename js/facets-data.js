@@ -180,15 +180,15 @@
     const labelR = 134;
 
     const isDark = theme === "dark";
-    const ringStroke = isDark ? "rgba(245, 240, 230, 0.16)" : "rgba(38, 64, 41, 0.15)";
-    const axisStroke = isDark ? "rgba(245, 240, 230, 0.18)" : "rgba(38, 64, 41, 0.18)";
-    const fillCurrent = isDark ? "rgba(200, 164, 75, 0.25)" : "rgba(38, 64, 41, 0.18)";
-    const strokeCurrent = isDark ? "#d9b864" : "#264029";
-    const fillPrev = isDark ? "rgba(245, 240, 230, 0.08)" : "rgba(200, 164, 75, 0.12)";
-    const strokePrev = isDark ? "rgba(245, 240, 230, 0.45)" : "#98782d";
-    const labelColor = isDark ? "rgba(245, 240, 230, 0.9)" : "#264029";
-    const activeLabelColor = isDark ? "#d9b864" : "#98782d";
-    const dotBg = isDark ? "#152417" : "#fdfbf6";
+    const ringStroke = isDark ? "rgba(235, 240, 246, 0.16)" : "rgba(27, 47, 73, 0.15)";
+    const axisStroke = isDark ? "rgba(235, 240, 246, 0.18)" : "rgba(27, 47, 73, 0.18)";
+    const fillCurrent = isDark ? "rgba(207, 125, 58, 0.26)" : "rgba(27, 47, 73, 0.18)";
+    const strokeCurrent = isDark ? "#e0914e" : "#1b2f49";
+    const fillPrev = isDark ? "rgba(235, 240, 246, 0.08)" : "rgba(207, 125, 58, 0.12)";
+    const strokePrev = isDark ? "rgba(235, 240, 246, 0.45)" : "#9c5620";
+    const labelColor = isDark ? "rgba(235, 240, 246, 0.92)" : "#1b2f49";
+    const activeLabelColor = isDark ? "#e0914e" : "#9c5620";
+    const dotBg = isDark ? "#0c1623" : "#fbfcfd";
 
     const rings = [2, 4, 6, 8, 10].map((level) => {
       const r = (level / 10) * maxR;
@@ -226,8 +226,8 @@
     const dots = currentCoords.map(({ facet, val, pt }) => {
       const isActive = activeFacetId === facet.id;
       const r = isActive ? 6.5 : 4.5;
-      const stroke = isActive ? "#c8a44b" : strokeCurrent;
-      const fill = isActive ? "#c8a44b" : dotBg;
+      const stroke = isActive ? "#cf7d3a" : strokeCurrent;
+      const fill = isActive ? "#cf7d3a" : dotBg;
       return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${interactive ? `data-facet-dot="${facet.id}" style="cursor:pointer"` : ""}><title>${facet.name}: ${val}/10</title></circle>`;
     }).join("");
 
@@ -243,7 +243,7 @@
       return `
         <g ${interactive ? `data-facet-label="${f.id}" style="cursor:pointer"` : ""}>
           <text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="${anchor}" fill="${isActive ? activeLabelColor : labelColor}" font-family="Inter, sans-serif" font-size="11.5" font-weight="${isActive ? 700 : 600}" letter-spacing="0.05em">${f.short.toUpperCase()}</text>
-          <text x="${p.x.toFixed(1)}" y="${(p.y + scoreDy).toFixed(1)}" text-anchor="${anchor}" fill="${isDark ? "rgba(217, 184, 100, 0.9)" : "#617060"}" font-family="JetBrains Mono, monospace" font-size="10.5">${val}/10</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + scoreDy).toFixed(1)}" text-anchor="${anchor}" fill="${isDark ? "rgba(224, 145, 78, 0.92)" : "#526275"}" font-family="JetBrains Mono, monospace" font-size="10.5">${val}/10</text>
         </g>
       `;
     }).join("");
@@ -255,7 +255,7 @@
         ${prevPoly}
         ${currPoly}
         ${dots}
-        <circle cx="${cx}" cy="${cy}" r="3" fill="#c8a44b" />
+        <circle cx="${cx}" cy="${cy}" r="3" fill="#cf7d3a" />
         ${labels}
       </svg>
     `;
